@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever Valentine 💕</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Inter:wght@300;400;600&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --pink-soft: #FFB6C1;
+            --pink-hot: #FF69B4;
+            --pink-deep: #FF1493;
+            --gold: #D4AF37;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #FFF5F7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Fixed Background Scenery */
+        .bg-scenery {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 182, 193, 0.35);
+            /* Soft pinkish transparent layer */
+            z-index: -1;
+        }
+
+        .cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Animated Background Hearts */
+        .bg-heart {
+            position: fixed;
+            color: rgba(255, 105, 180, 0.2);
+            pointer-events: none;
+            z-index: 0;
+            animation: float-heart linear infinite;
+        }
+
+        @keyframes float-heart {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-20vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.2);
+        }
+
+        /* Circle Shape for Carousel */
+        .circle-mask {
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float-anim {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .pulse-soft {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FFF5F7;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FFB6C1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF69B4;
+        }
+
+        .transition-all-500 {
+            transition: all 0.5s ease-in-out;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #no-modal {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+        }
+
+        .carousel-container {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1/1;
+            position: relative;
+        }
+
+        /* Background Photos */
+        .bg-photo {
+            position: fixed;
+            z-index: -1;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            opacity: 0.6;
+            transition: all 0.5s ease;
+            filter: sepia(20%);
+        }
+
+        .bg-photo:hover {
+            opacity: 0.9;
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 1;
+        }
+
+        .heart-border {
+            filter: drop-shadow(0 0 20px rgba(255, 20, 147, 0.4));
+            border: 8px solid white;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+    <!-- Beach Scenery & Pink Overlay -->
+    <div class="bg-scenery"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Background Photos Decoration -->
+    <img src="photos/IMG-20240416-WA0016.jpg" class="bg-photo hidden md:block w-32 h-32 object-cover"
+        style="top: 15%; left: 5%; transform: rotate(-15deg);">
+    <img src="photos/IMG-20241021-WA0282.jpg" class="bg-photo hidden md:block w-40 h-40 object-cover"
+        style="bottom: 20%; left: 10%; transform: rotate(10deg);">
+    <img src="photos/IMG-20250128-WA0003.jpg" class="bg-photo hidden md:block w-36 h-36 object-cover"
+        style="top: 20%; right: 8%; transform: rotate(12deg);">
+    <img src="photos/IMG-20250514-WA0009.jpg" class="bg-photo hidden md:block w-44 h-44 object-cover"
+        style="bottom: 15%; right: 5%; transform: rotate(-8deg);">
+
+    <!-- Floating Hearts Background -->
+    <div id="hearts-bg" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- MAIN SPA CONTAINER -->
+    <main class="relative z-10 w-full min-h-screen flex flex-col items-center justify-center p-4">
+
+        <!-- PROPOSAL SECTION -->
+        <section id="proposal-screen" class="w-full max-w-4xl text-center space-y-12">
+            <div class="space-y-6">
+                <h1 class="cursive text-6xl md:text-9xl text-[#FF1493] drop-shadow-lg float-anim px-4">
+                    Will you be my Valentine?
+                </h1>
+                <p class="text-xl md:text-2xl text-[#FF69B4] italic opacity-80 fade-in delay-500">
+                    A question my heart already knows the answer to...
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 pt-8">
+                <button id="yes-btn"
+                    class="group relative px-12 py-5 bg-[#FF1493] text-white rounded-full text-3xl font-bold shadow-2xl hover:scale-110 active:scale-95 transition-all pulse-soft flex items-center gap-3">
+                    <i data-lucide="heart" class="fill-current group-hover:animate-ping"></i>
+                    YES!
+                </button>
+                <button id="no-btn"
+                    class="px-8 py-3 bg-[#FFB6C1] text-white rounded-full text-xl font-medium shadow-lg hover:bg-[#FF69B4] transition-all hover:scale-105 active:scale-95">
+                    No
+                </button>
+            </div>
+        </section>
+
+        <!-- MEMORIES SECTION (Hidden by default) -->
+        <section id="memories-section" class="hidden w-full max-w-6xl flex flex-col items-center py-20 px-4 space-y-16">
+            <div class="text-center space-y-4">
+                <h2 class="cursive text-5xl md:text-7xl text-[#FF1493]">Every Moment With You 💕</h2>
+                <p class="text-lg md:text-xl text-[#FF69B4] handwriting max-w-2xl mx-auto">
+                    A small collection of beautiful memories that make my life complete.
+                </p>
+            </div>
+
+            <!-- Circle Carousel -->
+            <div class="carousel-wrapper relative w-full flex flex-col items-center">
+                <div class="carousel-container heart-border">
+                    <!-- Carousel Slides -->
+                    <div id="carousel-track"
+                        class="relative w-full h-full overflow-hidden rounded-full bg-[#FFB6C1]/20">
+                        <!-- Slides will be injected here by JS -->
+                    </div>
+
+                    <!-- Heart Buttons -->
+                    <button id="prev-btn"
+                        class="absolute left-[-2rem] md:left-[-5rem] top-1/2 -translate-y-1/2 p-4 text-[#FF1493] hover:scale-125 transition-transform z-20">
+                        <i data-lucide="heart" class="w-10 h-10 md:w-16 md:h-16 fill-white stroke-[1.5]"></i>
+                        <span
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-bold pointer-events-none">Prev</span>
+                    </button>
+                    <button id="next-btn"
+                        class="absolute right-[-2rem] md:right-[-5rem] top-1/2 -translate-y-1/2 p-4 text-[#FF1493] hover:scale-125 transition-transform z-20">
+                        <i data-lucide="heart" class="w-10 h-10 md:w-16 md:h-16 fill-white stroke-[1.5]"></i>
+                        <span
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-bold pointer-events-none">Next</span>
+                    </button>
+                </div>
+
+                <!-- Carousel Dots -->
+                <div id="carousel-dots" class="flex gap-3 mt-8">
+                    <!-- Dots injected by JS -->
+                </div>
+            </div>
+
+            <!-- INVITATION SECTION -->
+            <div
+                class="text-center max-w-2xl space-y-6 glass rounded-3xl p-8 md:p-12 border-2 border-[#FF1493]/20 shadow-[0_0_40px_rgba(255,182,193,0.3)] fade-in">
+                <h3 class="cursive text-4xl md:text-6xl text-[#FF1493]">Save the Date 🥂</h3>
+                <div class="space-y-6 text-xl md:text-2xl text-[#FF69B4] font-medium">
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs uppercase tracking-[0.3em] opacity-60">When</span>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="calendar-heart" class="w-6 h-6"></i>
+                            <span class="handwriting text-3xl">15th February 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs uppercase tracking-[0.3em] opacity-60">At</span>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                            <span class="handwriting text-3xl">3.00 p.m.</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs uppercase tracking-[0.3em] opacity-60">Where</span>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            <span class="handwriting text-3xl">Sheraton Colombo Hotel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center max-w-3xl space-y-8 glass rounded-3xl p-8 md:p-12">
+                <p id="memory-quote" class="text-2xl md:text-3xl text-[#FF1493]/80 leading-relaxed italic">
+                    "These are just a few of the thousands of reasons I fall in love with you every day."
+                </p>
+                <div class="h-[1px] w-32 bg-[#FFB6C1] mx-auto"></div>
+                <p class="text-xl text-[#FF69B4] handwriting">
+                    And this is only the beginning of our forever...
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NO MODAL -->
+    <div id="no-modal"
+        class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+        <div
+            class="bg-white rounded-3xl p-8 md:p-12 max-w-md w-full text-center space-y-6 shadow-2xl border-4 border-[#FFB6C1] relative overflow-hidden">
+            <!-- Decorative floating hearts in modal -->
+            <div class="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden opacity-20">
+                <i data-lucide="heart" class="absolute -top-4 -left-4 text-[#FF1493] w-12 h-12"></i>
+                <i data-lucide="heart" class="absolute -bottom-4 -right-4 text-[#FFB6C1] w-16 h-16"></i>
+            </div>
+
+            <h3 class="text-3xl font-bold text-[#FF1493]">Nice try, my love ❤️</h3>
+            <p class="text-lg text-[#FF69B4]">
+                But that answer is not valid... You're meant to be mine forever.
+            </p>
+            <button id="modal-yes-btn"
+                class="w-full py-4 bg-[#FF1493] text-white rounded-2xl text-xl font-bold hover:scale-105 transition-transform shadow-lg flex items-center justify-center gap-2">
+                Okay, I choose YES anyway 💕
+            </button>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="fixed inset-0 z-[200] hidden bg-black/95 flex flex-col items-center justify-center p-4">
+        <button id="close-lightbox" class="absolute top-6 right-6 text-white hover:text-[#FF1493] transition-colors">
+            <i data-lucide="x" class="w-12 h-12"></i>
+        </button>
+        <img id="lightbox-img" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl" src=""
+            alt="Full memory">
+        <p id="lightbox-caption" class="mt-8 text-white text-2xl cursive tracking-wide"></p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 w-full py-12 text-center bg-[#0a192f] text-white/80 space-y-3">
+        <p class="text-xl md:text-2xl handwriting italic text-pink-300">"your where i wanna be"</p>
+        <p class="text-xs italic opacity-40 font-light">Made by your biggest mystery 🕵️‍♂️✨</p>
+    </footer>
+
+    <!-- MUSIC TOGGLE -->
+    <button id="music-btn"
+        class="music-toggle p-4 bg-white/80 backdrop-blur text-[#FF1493] rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all group border-2 border-[#FFB6C1]">
+        <div class="flex items-center gap-3">
+            <span id="track-name"
+                class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-[150px] transition-all duration-500 font-medium text-sm">Our
+                Song</span>
+            <i id="music-icon" data-lucide="music" class="w-8 h-8"></i>
+        </div>
+    </button>
+    <audio id="bg-music" loop preload="auto">
+        <source id="music-source" src="Dave-feat-Tems-Raindance-(CeeNaija.com).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /*****************************************
+         * CONFIGURATION - Edit these!
+         *****************************************/
+        const config = {
+            herName: "Sarah", // Her Name
+            yourName: "Alex", // Your Name
+            musicUrl: "Dave-feat-Tems-Raindance-(CeeNaija.com).mp3", // Local song file
+            images: [
+                { url: "photos/86e78064d94b4e3d948d1d2bed536ab6.jpg", caption: "A Special Moment ❤️" },
+                { url: "photos/IMG-20240416-WA0016.jpg", caption: "Sweet Memories ✨" },
+                { url: "photos/IMG-20240928-WA0045.jpg", caption: "Every Moment with You..." },
+                { url: "photos/IMG-20241021-WA0282.jpg", caption: "Pure Happiness 💕" },
+                { url: "photos/IMG-20241230-WA0070.jpg", caption: "Thinking of You Always" },
+                { url: "photos/IMG-20250128-WA0003.jpg", caption: "Our Journey Together" },
+                { url: "photos/IMG-20250216-WA0137.jpg", caption: "My Favorite Smile" },
+                { url: "photos/IMG-20250315-WA0045.jpg", caption: "Beautiful Times" },
+                { url: "photos/IMG-20250410-WA0100.jpg", caption: "Forever in My Heart" },
+                { url: "photos/IMG-20250510-WA0068.jpg", caption: "Magical Occasions" },
+                { url: "photos/IMG-20250514-WA0009.jpg", caption: "Just Us Two 💖" },
+                { url: "photos/IMG-20250618-WA0028.jpg", caption: "Golden Hour Memories" },
+                { url: "photos/IMG-20250629-WA0047.jpg", caption: "To Infinite and Beyond" },
+                { url: "photos/IMG-20250731-WA0016.jpg", caption: "Cherished Moments" },
+                { url: "photos/IMG-20250924-WA0167.jpg", caption: "Every Second Counts" },
+                { url: "photos/IMG-20250924-WA0256.jpg", caption: "Loving Life with You" },
+                { url: "photos/IMG-20250924-WA0262.jpg", caption: "Simply Beautiful" },
+                { url: "photos/IMG-20251020-WA0163.jpg", caption: "My Better Half" },
+                { url: "photos/IMG-20251021-WA0031.jpg", caption: "Dreaming Together" },
+                { url: "photos/IMG-20251130-WA0028.jpg", caption: "Heart to Heart" },
+                { url: "photos/IMG-20251220-WA0052.jpg", caption: "Winter Warmth" },
+                { url: "photos/IMG-20251221-WA0024.jpg", caption: "Christmas Magic 🎄" },
+                { url: "photos/IMG-20251227-WA0049.jpg", caption: "Endless Love" },
+                { url: "photos/IMG-20260103-WA0107.jpg", caption: "A New Year with You" },
+                { url: "photos/IMG_20250823_093950.jpg", caption: "Our Forever Story" }
+            ]
+        };
+
+        /*****************************************
+         * INITIALIZATION
+         *****************************************/
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initBackgroundHearts();
+            initCarousel();
+            updateNames();
+
+            // Set music source
+            const bgMusic = document.getElementById('bg-music');
+            const musicSource = document.getElementById('music-source');
+            musicSource.src = config.musicUrl;
+            bgMusic.load();
+        });
+
+        function updateNames() {
+            document.getElementById('footer-her-name').innerText = config.herName;
+            document.getElementById('footer-your-name').innerText = config.yourName;
+        }
+
+        /*****************************************
+         * PROPOSAL LOGIC
+         *****************************************/
+        const proposalScreen = document.getElementById('proposal-screen');
+        const memoriesSection = document.getElementById('memories-section');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const noModal = document.getElementById('no-modal');
+        const modalYesBtn = document.getElementById('modal-yes-btn');
+
+        noBtn.addEventListener('click', () => {
+            noModal.classList.remove('hidden');
+        });
+
+        const startYesFlow = () => {
+            noModal.classList.add('hidden');
+
+            // Confetti explosion
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function () {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+
+                // Pink & Red hearts
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#FF1493', '#FFB6C1', '#FF69B4', '#ff0000'],
+                    shapes: ['heart']
+                });
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#FF1493', '#FFB6C1', '#FF69B4', '#ff0000'],
+                    shapes: ['heart']
+                });
+            }, 250);
+
+            // Transition
+            proposalScreen.style.opacity = '0';
+            proposalScreen.style.transform = 'translateY(-50px)';
+            proposalScreen.style.transition = 'all 1s ease-in-out';
+
+            setTimeout(() => {
+                proposalScreen.classList.add('hidden');
+                memoriesSection.classList.remove('hidden');
+                memoriesSection.classList.add('fade-in');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 1000);
+
+            // Autoplay music after click (browser rules)
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic.paused) toggleMusic();
+        };
+
+        yesBtn.addEventListener('click', startYesFlow);
+        modalYesBtn.addEventListener('click', startYesFlow);
+
+        /*****************************************
+         * MUSIC LOGIC
+         *****************************************/
+        const musicBtn = document.getElementById('music-btn');
+        const musicIcon = document.getElementById('music-icon');
+        const bgMusic = document.getElementById('bg-music');
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play().then(() => {
+                    musicIcon.setAttribute('data-lucide', 'pause');
+                    lucide.createIcons();
+                }).catch(e => {
+                    console.error("Playback failed:", e);
+                    alert("Click anywhere on the screen first, then try the music icon again! ❤️");
+                });
+            } else {
+                bgMusic.pause();
+                musicIcon.setAttribute('data-lucide', 'play');
+                lucide.createIcons();
+            }
+        }
+
+        musicBtn.addEventListener('click', toggleMusic);
+
+        /*****************************************
+         * CAROUSEL LOGIC
+         *****************************************/
+        let currentSlide = 0;
+        let carouselInterval;
+
+        function initCarousel() {
+            const track = document.getElementById('carousel-track');
+            const dotsContainer = document.getElementById('carousel-dots');
+
+            config.images.forEach((img, index) => {
+                // Create Slide
+                const slide = document.createElement('div');
+                slide.className = `absolute inset-0 w-full h-full transition-all duration-1000 transform flex items-center justify-center ${index === 0 ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'}`;
+                slide.innerHTML = `
+                    <img src="${img.url}" class="w-full h-full object-cover cursor-pointer" onclick="openLightbox(${index})">
+                    <div class="absolute bottom-10 left-0 w-full text-center px-4">
+                        <span class="bg-white/80 backdrop-blur-md px-6 py-2 rounded-full text-[#FF1493] cursive text-2xl shadow-lg border border-[#FFB6C1] slide-caption opacity-0 transition-all duration-500 delay-500">
+                            ${img.caption}
+                        </span>
+                    </div>
+                `;
+                track.appendChild(slide);
+
+                // Create Dot
+                const dot = document.createElement('button');
+                dot.className = `w-3 h-3 rounded-full transition-all ${index === 0 ? 'bg-[#FF1493] w-8' : 'bg-[#FFB6C1]'}`;
+                dot.addEventListener('click', () => goToSlide(index));
+                dotsContainer.appendChild(dot);
+            });
+
+            // Auto transition
+            startAutoSlide();
+
+            // Controls
+            document.getElementById('next-btn').addEventListener('click', () => {
+                nextSlide();
+                resetAutoSlide();
+            });
+            document.getElementById('prev-btn').addEventListener('click', () => {
+                prevSlide();
+                resetAutoSlide();
+            });
+
+            // Keyboard support
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            });
+
+            // Swipe support
+            let touchStartX = 0;
+            track.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
+            track.addEventListener('touchend', e => {
+                const touchEndX = e.changedTouches[0].clientX;
+                if (touchStartX - touchEndX > 50) nextSlide();
+                if (touchEndX - touchStartX > 50) prevSlide();
+            });
+        }
+
+        function updateSlideDisplay() {
+            const slides = document.getElementById('carousel-track').children;
+            const dots = document.getElementById('carousel-dots').children;
+
+            Array.from(slides).forEach((slide, i) => {
+                const caption = slide.querySelector('.slide-caption');
+                if (i === currentSlide) {
+                    slide.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'scale-100');
+                    if (caption) caption.classList.replace('opacity-0', 'opacity-100');
+                } else {
+                    slide.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                    slide.classList.remove('opacity-100', 'scale-100');
+                    if (caption) caption.classList.replace('opacity-100', 'opacity-0');
+                }
+            });
+
+            Array.from(dots).forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.classList.replace('bg-[#FFB6C1]', 'bg-[#FF1493]');
+                    dot.classList.add('w-8');
+                } else {
+                    dot.classList.replace('bg-[#FF1493]', 'bg-[#FFB6C1]');
+                    dot.classList.remove('w-8');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % config.images.length;
+            updateSlideDisplay();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + config.images.length) % config.images.length;
+            updateSlideDisplay();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlideDisplay();
+            resetAutoSlide();
+        }
+
+        function startAutoSlide() {
+            carouselInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(carouselInterval);
+            startAutoSlide();
+        }
+
+        /*****************************************
+         * LIGHTBOX LOGIC
+         *****************************************/
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const closeLightbox = document.getElementById('close-lightbox');
+
+        function openLightbox(index) {
+            lightboxImg.src = config.images[index].url;
+            lightboxCaption.innerText = config.images[index].caption;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        closeLightbox.addEventListener('click', () => {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox.click();
+        });
+
+        /*****************************************
+         * FLOATING HEARTS LOGIC
+         *****************************************/
+        function initBackgroundHearts() {
+            const bg = document.getElementById('hearts-bg');
+            const heartTypes = ['heart', 'sparkle'];
+            const colors = ['#FF69B4', '#FFB6C1', '#FF1493'];
+
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+
+                // Random position and timing
+                const left = Math.random() * 100;
+                const duration = 10 + Math.random() * 20;
+                const size = 10 + Math.random() * 30;
+                const delay = Math.random() * 5;
+
+                heart.style.left = `${left}%`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+                heart.innerHTML = `<i data-lucide="heart" class="fill-current w-full h-full"></i>`;
+
+                bg.appendChild(heart);
+                lucide.createIcons();
+
+                // Remove after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, (duration + delay) * 1000);
+            }
+
+            // Create initial batch
+            for (let i = 0; i < 15; i++) {
+                setTimeout(createHeart, Math.random() * 5000);
+            }
+
+            // Keep creating
+            setInterval(createHeart, 2000);
+        }
+    </script>
+</body>
+
+</html>
