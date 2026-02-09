@@ -293,15 +293,36 @@
         }
 
         /* Countdown Styles */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .countdown-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.5rem;
+                max-width: 700px;
+            }
+        }
+
         .countdown-card {
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 20px;
-            padding: 1.5rem;
-            min-width: 100px;
+            padding: 1.25rem 0.5rem;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
         .pulse-gold {
@@ -338,6 +359,42 @@
             padding: 2rem;
             opacity: 0;
             transition: opacity 1s ease-in-out;
+            min-height: 100dvh;
+            /* Dynamic viewport height for mobile */
+        }
+
+        /* Fluid Typography */
+        .title-fluid {
+            font-size: clamp(2.5rem, 10vw, 6rem);
+            line-height: 1.1;
+        }
+
+        .subtitle-fluid {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+        }
+
+        /* Timeline Mobile Adjustment */
+        @media (max-width: 767px) {
+            .timeline-line {
+                left: 2rem !important;
+                transform: none !important;
+            }
+
+            .timeline-node-container {
+                flex-direction: row !important;
+                justify-content: flex-start !important;
+                padding-left: 1rem;
+            }
+
+            .timeline-spacer {
+                display: none !important;
+            }
+
+            .timeline-content-wrapper {
+                width: calc(100% - 3rem) !important;
+                padding-left: 1.5rem !important;
+                padding-right: 0 !important;
+            }
         }
     </style>
 </head>
@@ -366,12 +423,11 @@
         <!-- PROPOSAL SECTION -->
         <section id="proposal-screen" class="w-full max-w-4xl text-center space-y-12">
             <div class="space-y-6">
-                <h1
-                    class="cursive text-6xl md:text-9xl text-white drop-shadow-[0_5px_15px_rgba(212,51,94,0.6)] float-anim px-4">
+                <h1 class="cursive title-fluid text-white drop-shadow-[0_5px_15px_rgba(212,51,94,0.6)] float-anim px-4">
                     Will you be my Valentine?
                 </h1>
                 <p
-                    class="text-xl md:text-2xl text-[#FADADD] font-light tracking-widest uppercase opacity-90 fade-in delay-500">
+                    class="subtitle-fluid text-[#FADADD] font-light tracking-widest uppercase opacity-90 fade-in delay-500">
                     A question my heart already knows the answer to...
                 </p>
             </div>
@@ -388,28 +444,32 @@
                 </button>
             </div>
 
-            <!-- COUNTDOWN TIMER -->
-            <div id="countdown-section" class="pt-12 fade-in">
-                <div class="flex flex-wrap items-center justify-center gap-4">
+            <div id="countdown-section" class="pt-12 fade-in w-full px-4">
+                <div class="countdown-grid">
                     <div class="countdown-card">
-                        <div id="days" class="text-4xl md:text-5xl font-bold text-white">00</div>
-                        <div class="text-xs uppercase tracking-widest text-[#FADADD] mt-2">Days</div>
+                        <div id="days" class="text-3xl md:text-5xl font-bold text-white">00</div>
+                        <div class="text-[10px] md:text-xs uppercase tracking-widest text-[#FADADD] mt-2 font-semibold">
+                            Days</div>
                     </div>
                     <div class="countdown-card">
-                        <div id="hours" class="text-4xl md:text-5xl font-bold text-white">00</div>
-                        <div class="text-xs uppercase tracking-widest text-[#FADADD] mt-2">Hours</div>
+                        <div id="hours" class="text-3xl md:text-5xl font-bold text-white">00</div>
+                        <div class="text-[10px] md:text-xs uppercase tracking-widest text-[#FADADD] mt-2 font-semibold">
+                            Hours</div>
                     </div>
                     <div class="countdown-card">
-                        <div id="minutes" class="text-4xl md:text-5xl font-bold text-white">00</div>
-                        <div class="text-xs uppercase tracking-widest text-[#FADADD] mt-2">Minutes</div>
+                        <div id="minutes" class="text-3xl md:text-5xl font-bold text-white">00</div>
+                        <div class="text-[10px] md:text-xs uppercase tracking-widest text-[#FADADD] mt-2 font-semibold">
+                            Minutes</div>
                     </div>
                     <div class="countdown-card pulse-gold">
-                        <div id="seconds" class="text-4xl md:text-5xl font-bold text-[#C5A059]">00</div>
-                        <div class="text-xs uppercase tracking-widest text-[#FADADD] mt-2">Seconds</div>
+                        <div id="seconds" class="text-3xl md:text-5xl font-bold text-[#C5A059]">00</div>
+                        <div class="text-[10px] md:text-xs uppercase tracking-widest text-[#FADADD] mt-2 font-semibold">
+                            Seconds</div>
                     </div>
                 </div>
-                <p class="text-[#FADADD] mt-6 italic opacity-70 uppercase tracking-tighter text-sm">Until our magical
-                    day</p>
+                <p
+                    class="text-[#FADADD] mt-8 italic scale-90 md:scale-100 opacity-70 uppercase tracking-widest text-xs font-medium">
+                    Until our magical day</p>
             </div>
         </section>
 
@@ -424,27 +484,27 @@
 
             <!-- Circle Carousel -->
             <div class="carousel-wrapper relative w-full flex flex-col items-center">
-                <div class="carousel-container heart-border">
+                <div class="carousel-container heart-border relative w-full max-w-[300px] md:max-w-[500px]">
                     <!-- Carousel Slides -->
                     <div id="carousel-track"
-                        class="relative w-full h-full overflow-hidden rounded-full bg-white/10 backdrop-blur-sm border-4 border-white/20">
+                        class="relative w-full aspect-square overflow-hidden rounded-full bg-white/10 backdrop-blur-sm border-4 border-white/20">
                         <!-- Slides will be injected here by JS -->
                     </div>
 
                     <!-- Heart Buttons -->
                     <button id="prev-btn"
-                        class="absolute left-[-2rem] md:left-[-5rem] top-1/2 -translate-y-1/2 p-4 text-white hover:scale-125 transition-transform z-20 drop-shadow-lg">
+                        class="absolute left-[-1.5rem] md:left-[-5rem] top-1/2 -translate-y-1/2 p-2 md:p-4 text-white hover:scale-125 transition-transform z-20 drop-shadow-lg touch-manipulation">
                         <i data-lucide="heart"
-                            class="w-10 h-10 md:w-16 md:h-16 fill-[#D4335E]/80 stroke-white stroke-[1.5]"></i>
+                            class="w-12 h-12 md:w-16 md:h-16 fill-[#D4335E]/90 stroke-white stroke-[1.5]"></i>
                         <span
-                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-bold pointer-events-none">Prev</span>
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] md:text-xs font-bold pointer-events-none">Prev</span>
                     </button>
                     <button id="next-btn"
-                        class="absolute right-[-2rem] md:right-[-5rem] top-1/2 -translate-y-1/2 p-4 text-white hover:scale-125 transition-transform z-20 drop-shadow-lg">
+                        class="absolute right-[-1.5rem] md:right-[-5rem] top-1/2 -translate-y-1/2 p-2 md:p-4 text-white hover:scale-125 transition-transform z-20 drop-shadow-lg touch-manipulation">
                         <i data-lucide="heart"
-                            class="w-10 h-10 md:w-16 md:h-16 fill-[#D4335E]/80 stroke-white stroke-[1.5]"></i>
+                            class="w-12 h-12 md:w-16 md:h-16 fill-[#D4335E]/90 stroke-white stroke-[1.5]"></i>
                         <span
-                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-bold pointer-events-none">Next</span>
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] md:text-xs font-bold pointer-events-none">Next</span>
                     </button>
                 </div>
 
@@ -840,14 +900,14 @@
             config.timeline.forEach((item, index) => {
                 const isLeft = index % 2 === 0;
                 const node = document.createElement('div');
-                node.className = `flex items-center justify-center w-full mb-12 relative ${isLeft ? 'md:flex-row-reverse' : 'md:flex-row'}`;
+                node.className = `flex items-center justify-center w-full mb-12 relative timeline-node-container ${isLeft ? 'md:flex-row-reverse' : 'md:flex-row'}`;
                 node.innerHTML = `
-                    <div class="hidden md:block w-1/2"></div>
-                    <div class="z-10 bg-[#C5A059] p-3 rounded-full border-4 border-[#FFF5F7] shadow-lg">
+                    <div class="hidden md:block w-1/2 timeline-spacer"></div>
+                    <div class="z-10 bg-[#C5A059] p-3 rounded-full border-4 border-[#FFF5F7] shadow-lg shrink-0">
                         <i data-lucide="${item.icon}" class="w-6 h-6 text-white text-pink-500"></i>
                     </div>
-                    <div class="w-full md:w-1/2 p-4 md:px-8">
-                        <div class="glass p-6 rounded-2xl border border-white/20 shadow-xl transform hover:scale-105 transition-transform">
+                    <div class="w-full md:w-1/2 p-4 md:px-8 timeline-content-wrapper">
+                        <div class="glass p-6 rounded-2xl border border-white/20 shadow-xl transform transition-all hover:scale-105 active:scale-95 touch-manipulation">
                             <span class="text-xs font-bold uppercase tracking-widest text-[#C5A059]">${item.date}</span>
                             <h4 class="cursive text-3xl text-white mb-2">${item.title}</h4>
                             <p class="text-white/80 text-sm font-light">${item.description}</p>
